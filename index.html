@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BHX Uploader" />
+  <title>BHX Drive Uploader</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #f3f5f4;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #0f766e;
+      --green-soft: #ecfdf5;
+      --green-btn: #059669;
+      --green-btn-hover: #047857;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 680px; margin: 0 auto 84px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    .sub { margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .auth-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .auth-status { color: var(--muted); }
+    .auth-status.ok { color: var(--green); font-weight: 600; }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .type-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+    }
+    .type-btn.active { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .files-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .action-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.primary { background: var(--green-soft); border-color: #99f6e4; color: var(--green); }
+    .file-list { display: flex; flex-direction: column; gap: 8px; }
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .file-item.selected { border-color: #99f6e4; background: #fafffd; }
+    .file-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green-btn); flex: 0 0 auto; }
+    .file-meta { min-width: 0; flex: 1; }
+    .file-name { font-size: 14px; font-weight: 600; word-break: break-word; }
+    .file-sub { margin-top: 3px; font-size: 12px; color: var(--muted); }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 20px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+    .footer-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .footer-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .count-text { font-size: 14px; font-weight: 600; color: var(--text); }
+    .upload-btn {
+      background: var(--green-btn);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .upload-btn:hover { background: var(--green-btn-hover); }
+    .upload-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .log-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #f9fafb;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .err { color: var(--danger); }
+    details summary { font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .cfg-grid { margin-top: 10px; display: grid; gap: 8px; }
+    .cfg-grid input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header-top">
+        <div>
+          <h1>BHX Drive Uploader</h1>
+          <div class="sub">Chọn file từ Tệp / Downloads trên iPhone • Đẩy trực tiếp lên Google Drive</div>
+        </div>
+        <button class="btn-ghost" id="btnPickFiles" type="button">+ Chọn file</button>
+        <input id="fileInput" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.png,.jpg,.jpeg" style="display:none" />
+      </div>
+      <div class="auth-row">
+        <div id="authStatus" class="auth-status">Chưa kết nối Google Drive</div>
+        <div style="display:flex;gap:8px;">
+          <button class="pill-btn primary" id="btnConnect" type="button">Kết nối Google</button>
+          <button class="pill-btn" id="btnLogout" type="button">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">1. Chọn loại báo cáo</div>
+      <div class="type-grid">
+        <button class="type-btn active" data-type="NGAY" type="button">Báo cáo NGÀY</button>
+        <button class="type-btn" data-type="THANG" type="button">Báo cáo THÁNG</button>
+        <button class="type-btn" data-type="FRESH" type="button">Báo cáo FRESH</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="files-head">
+        <div class="section-title" style="margin:0;">2. Chọn file để đẩy lên Drive</div>
+        <div class="action-pills">
+          <button class="pill-btn" id="btnSelect2" type="button">Chọn 2 file mới nhất</button>
+          <button class="pill-btn" id="btnSelectAll" type="button">Chọn tất cả</button>
+          <button class="pill-btn" id="btnClearSel" type="button">Bỏ chọn</button>
+          <button class="pill-btn" id="btnClearList" type="button">Xóa DS</button>
+        </div>
+      </div>
+      <div id="fileList" class="file-list">
+        <div class="empty">Bấm <strong>+ Chọn file</strong> để chọn báo cáo từ ứng dụng Tệp (Files) trên iPhone.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Kết quả đẩy file</div>
+      <div id="logBox" class="log-box">Sẵn sàng.</div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Cấu hình Client ID & Folder ID (NGÀY / THÁNG / FRESH)</summary>
+        <div class="cfg-grid">
+          <input id="cfgClientId" placeholder="Google OAuth Web Client ID" />
+          <input id="cfgFolderNgay" placeholder="Folder ID - Báo cáo NGÀY (để trống = thư mục gốc)" />
+          <input id="cfgFolderThang" placeholder="Folder ID - Báo cáo THÁNG (để trống = thư mục gốc)" />
+          <input id="cfgFolderFresh" placeholder="Folder ID - Báo cáo FRESH" />
+          <button class="pill-btn primary" id="btnSaveCfg" type="button">Lưu cấu hình</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-inner">
+      <div class="count-text" id="selectedCount">Đã chọn 0 file</div>
+      <button class="upload-btn" id="btnUpload" type="button">Đẩy lên Drive</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "bhx_iphone_uploader_cfg_v1";
+    const DEFAULT_CFG = {
+      clientId: "",
+      folderNgay: "",
+      folderThang: "",
+      folderFresh: "1h1yeNJ1ut_BzwwfJZ5e7bJdTSC90Plho",
+      overwriteExisting: true
+    };
+
+    let cfg = loadCfg();
+    let currentType = "NGAY";
+    let items = [];
+    let accessToken = "";
+    let tokenExpiresAt = 0;
+    let tokenClient = null;
+
+    function loadCfg() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return { ...DEFAULT_CFG, ...(raw ? JSON.parse(raw) : {}) };
+      } catch {
+        return { ...DEFAULT_CFG };
+      }
+    }
+
+    function saveCfg() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+    }
+
+    function logMsg(msg, isErr = false) {
+      const box = document.getElementById("logBox");
+      const line = `[${new Date().toLocaleTimeString("vi-VN")}] ${msg}`;
+      const el = document.createElement("div");
+      if (isErr) el.className = "err";
+      el.textContent = line;
+      box.appendChild(el);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function fmtSize(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function fmtDate(ms) {
+      const d = new Date(ms || Date.now());
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return `${dd}/${mm}/${yyyy} ${hh}:${mi}`;
+    }
+
+    function getTargetFolderId() {
+      if (currentType === "FRESH") return (cfg.folderFresh || "").trim();
+      if (currentType === "THANG") return (cfg.folderThang || "").trim();
+      return (cfg.folderNgay || "").trim();
+    }
+
+    function initTokenClient() {
+      if (!cfg.clientId || !window.google?.accounts?.oauth2) return;
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: cfg.clientId.trim(),
+        scope: "https://www.googleapis.com/auth/drive.file",
+        callback: (resp) => {
+          if (resp.error) {
+            logMsg("Lỗi đăng nhập Google: " + resp.error, true);
+            return;
+          }
+          accessToken = resp.access_token;
+          tokenExpiresAt = Date.now() + ((resp.expires_in || 3600) - 60) * 1000;
+          updateAuthUI();
+          logMsg("Đã kết nối Google Drive thành công.");
+        }
+      });
+    }
+
+    function updateAuthUI() {
+      const st = document.getElementById("authStatus");
+      const ok = Boolean(accessToken && Date.now() < tokenExpiresAt);
+      st.textContent = ok ? "Google Drive: Đã kết nối" : "Google Drive: Chưa kết nối";
+      st.className = ok ? "auth-status ok" : "auth-status";
+    }
+
+    function ensureToken() {
+      return new Promise((resolve, reject) => {
+        if (accessToken && Date.now() < tokenExpiresAt) {
+          resolve(accessToken);
+          return;
+        }
+        if (!cfg.clientId) {
+          reject(new Error("Chưa nhập Google OAuth Client ID trong phần Cấu hình."));
+          return;
+        }
+        if (!window.google?.accounts?.oauth2) {
+          reject(new Error("Chưa tải được thư viện Google Sign-In. Kiểm tra kết nối mạng."));
+          return;
+        }
+        tokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: cfg.clientId.trim(),
+          scope: "https://www.googleapis.com/auth/drive.file",
+          callback: (resp) => {
+            if (resp.error || !resp.access_token) {
+              reject(new Error(resp.error || "Không lấy được token Google Drive."));
+              return;
+            }
+            accessToken = resp.access_token;
+            tokenExpiresAt = Date.now() + ((resp.expires_in || 3600) - 60) * 1000;
+            updateAuthUI();
+            resolve(accessToken);
+          }
+        });
+        tokenClient.requestAccessToken({ prompt: "" });
+      });
+    }
+
+    async function findExistingFileId(token, filename, folderId) {
+      const safeName = filename.replace(/'/g, "\\'");
+      const qParts = [`name = '${safeName}'`, "trashed = false"];
+      if (folderId) qParts.push(`'${folderId}' in parents`);
+      const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(qParts.join(" and "))}&fields=files(id,name)&supportsAllDrives=true&includeItemsFromAllDrives=true`;
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return (data.files && data.files[0] && data.files[0].id) || null;
+    }
+
+    async function uploadOneFile(token, file, folderId) {
+      const existingId = cfg.overwriteExisting ? await findExistingFileId(token, file.name, folderId) : null;
+      const metadata = existingId
+        ? { name: file.name, mimeType: file.type || "application/octet-stream" }
+        : {
+            name: file.name,
+            mimeType: file.type || "application/octet-stream",
+            ...(folderId ? { parents: [folderId] } : {})
+          };
+
+      const boundary = "bhx_boundary_" + Math.random().toString(16).slice(2);
+      const bodyPart1 =
+        `--${boundary}\r\n` +
+        `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+        `${JSON.stringify(metadata)}\r\n` +
+        `--${boundary}\r\n` +
+        `Content-Type: ${file.type || "application/octet-stream"}\r\n\r\n`;
+      const bodyPart2 = `\r\n--${boundary}--\r\n`;
+
+      const payload = new Blob([bodyPart1, file, bodyPart2], { type: `multipart/related; boundary=${boundary}` });
+      const endpoint = existingId
+        ? `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=multipart&fields=id,name&supportsAllDrives=true`
+        : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name&supportsAllDrives=true`;
+      const method = existingId ? "PATCH" : "POST";
+
+      const res = await fetch(endpoint, {
+        method,
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": `multipart/related; boundary=${boundary}`
+        },
+        body: payload
+      });
+
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`HTTP ${res.status}: ${errText}`);
+      }
+      return await res.json();
+    }
+
+    function renderFiles() {
+      items.sort((a, b) => (b.file.lastModified || 0) - (a.file.lastModified || 0));
+      const container = document.getElementById("fileList");
+      if (!items.length) {
+        container.innerHTML = `<div class="empty">Bấm <strong>+ Chọn file</strong> để chọn báo cáo từ ứng dụng Tệp (Files) trên iPhone.</div>`;
+      } else {
+        container.innerHTML = "";
+        items.forEach((it, idx) => {
+          const row = document.createElement("div");
+          row.className = "file-item" + (it.selected ? " selected" : "");
+          row.innerHTML = `
+            <input type="checkbox" ${it.selected ? "checked" : ""} />
+            <div class="file-meta">
+              <div class="file-name">${idx + 1}. ${it.file.name}</div>
+              <div class="file-sub">Cập nhật: ${fmtDate(it.file.lastModified)} • Dung lượng: ${fmtSize(it.file.size)}</div>
+            </div>
+          `;
+          const cb = row.querySelector("input");
+          row.addEventListener("click", (e) => {
+            if (e.target !== cb) cb.checked = !cb.checked;
+            it.selected = cb.checked;
+            row.classList.toggle("selected", it.selected);
+            updateSelectedCount();
+          });
+          container.appendChild(row);
+        });
+      }
+      updateSelectedCount();
+    }
+
+    function updateSelectedCount() {
+      const cnt = items.filter((x) => x.selected).length;
+      document.getElementById("selectedCount").textContent = `Đã chọn ${cnt} file`;
+      document.getElementById("btnUpload").disabled = cnt === 0;
+    }
+
+    document.querySelectorAll(".type-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".type-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentType = btn.dataset.type;
+        logMsg(`Đang chọn loại báo cáo: ${currentType} (Folder: ${getTargetFolderId() || "Thư mục gốc"})`);
+      });
+    });
+
+    document.getElementById("btnPickFiles").addEventListener("click", () => {
+      document.getElementById("fileInput").click();
+    });
+
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      const picked = Array.from(e.target.files || []);
+      for (const f of picked) {
+        const exists = items.some((x) => x.file.name === f.name && x.file.size === f.size && x.file.lastModified === f.lastModified);
+        if (!exists) {
+          items.push({ id: `${f.name}_${f.lastModified}_${Math.random()}`, file: f, selected: true });
+        }
+      }
+      e.target.value = "";
+      renderFiles();
+    });
+
+    document.getElementById("btnSelect2").addEventListener("click", () => {
+      items.forEach((it, idx) => { it.selected = idx < 2; });
+      renderFiles();
+    });
+    document.getElementById("btnSelectAll").addEventListener("click", () => {
+      items.forEach((it) => { it.selected = true; });
+      renderFiles();
+    });
+    document.getElementById("btnClearSel").addEventListener("click", () => {
+      items.forEach((it) => { it.selected = false; });
+      renderFiles();
+    });
+    document.getElementById("btnClearList").addEventListener("click", () => {
+      items = [];
+      renderFiles();
+    });
+
+    document.getElementById("btnConnect").addEventListener("click", async () => {
+      try { await ensureToken(); } catch (err) { logMsg(err.message, true); }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      accessToken = "";
+      tokenExpiresAt = 0;
+      updateAuthUI();
+      logMsg("Đã đăng xuất khỏi phiên hiện tại.");
+    });
+
+    document.getElementById("btnUpload").addEventListener("click", async () => {
+      const chosen = items.filter((x) => x.selected);
+      if (!chosen.length) return;
+      const folderId = getTargetFolderId();
+      const btn = document.getElementById("btnUpload");
+      btn.disabled = true;
+      try {
+        const token = await ensureToken();
+        logMsg(`Bắt đầu đẩy ${chosen.length} file (${currentType}) lên Drive...`);
+        for (const it of chosen) {
+          try {
+            const out = await uploadOneFile(token, it.file, folderId);
+            logMsg(`[OK] ${out.name} (ID: ${out.id})`);
+          } catch (err) {
+            logMsg(`[ERR] ${it.file.name}: ${err.message}`, true);
+          }
+        }
+      } catch (err) {
+        logMsg(err.message, true);
+      } finally {
+        updateSelectedCount();
+      }
+    });
+
+    document.getElementById("cfgClientId").value = cfg.clientId;
+    document.getElementById("cfgFolderNgay").value = cfg.folderNgay;
+    document.getElementById("cfgFolderThang").value = cfg.folderThang;
+    document.getElementById("cfgFolderFresh").value = cfg.folderFresh;
+
+    document.getElementById("btnSaveCfg").addEventListener("click", () => {
+      cfg.clientId = document.getElementById("cfgClientId").value.trim();
+      cfg.folderNgay = document.getElementById("cfgFolderNgay").value.trim();
+      cfg.folderThang = document.getElementById("cfgFolderThang").value.trim();
+      cfg.folderFresh = document.getElementById("cfgFolderFresh").value.trim();
+      saveCfg();
+      initTokenClient();
+      logMsg("Đã lưu cấu hình.");
+    });
+
+    renderFiles();
+    updateAuthUI();
+    window.addEventListener("load", initTokenClient);
+  </script>
+</body>
+</html>
