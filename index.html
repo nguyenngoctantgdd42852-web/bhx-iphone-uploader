@@ -16,13 +16,13 @@
       --bhx-lime: #88d427;
       --bhx-yellow: #ffe600;
       --glass-bg: rgba(255, 255, 255, 0.42);
-      --glass-bg-strong: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.64);
       --glass-border: rgba(255, 255, 255, 0.72);
       --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
       --ink: #072618;
       --muted: #29523e;
-      --shadow-glass: 0 16px 38px rgba(4, 46, 27, 0.14);
-      --radius: 24px;
+      --shadow-glass: 0 14px 34px rgba(4, 46, 27, 0.13);
+      --radius: 22px;
     }
 
     * {
@@ -32,12 +32,12 @@
 
     @keyframes floatOrbA {
       0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(22px, -16px) scale(1.08); }
+      50% { transform: translate(20px, -14px) scale(1.06); }
     }
 
     @keyframes floatOrbB {
       0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-24px, 18px) scale(1.06); }
+      50% { transform: translate(-20px, 16px) scale(1.05); }
     }
 
     @keyframes sheenSweep {
@@ -48,7 +48,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 18px 14px 116px;
+      padding: 14px 14px 112px;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
       position: relative;
@@ -93,19 +93,20 @@
       margin: 0 auto;
     }
 
+    /* Giảm chiều dọc khối trên cùng khoảng 1/3 */
     .hero {
       position: relative;
       overflow: hidden;
       text-align: center;
-      border-radius: 28px;
-      padding: 20px 18px 22px;
-      margin-bottom: 14px;
+      border-radius: 24px;
+      padding: 12px 14px 13px;
+      margin-bottom: 12px;
       color: #ffffff;
-      background: linear-gradient(145deg, rgba(6, 56, 34, 0.86) 0%, rgba(0, 136, 72, 0.82) 58%, rgba(20, 168, 87, 0.78) 100%);
+      background: linear-gradient(145deg, rgba(6, 56, 34, 0.88) 0%, rgba(0, 136, 72, 0.84) 58%, rgba(20, 168, 87, 0.8) 100%);
       backdrop-filter: blur(22px) saturate(165%);
       -webkit-backdrop-filter: blur(22px) saturate(165%);
       border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 20px 44px rgba(0, 136, 72, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      box-shadow: 0 16px 34px rgba(0, 136, 72, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
     .hero::before {
@@ -124,74 +125,73 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin: 0 auto 10px;
-      padding: 8px 16px;
-      border-radius: 20px;
+      gap: 8px;
+      margin: 0 auto 5px;
+      padding: 4px 12px;
+      border-radius: 16px;
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.36);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       backdrop-filter: blur(12px);
     }
 
     .bhx-logo-badge {
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: var(--bhx-yellow);
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 12px rgba(255, 230, 0, 0.45);
+      box-shadow: 0 3px 10px rgba(255, 230, 0, 0.45);
       flex: 0 0 auto;
     }
 
     .bhx-logo-text {
       text-align: left;
-      line-height: 1.05;
+      line-height: 1.02;
     }
 
     .bhx-logo-sub {
       display: block;
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 700;
       font-style: italic;
       color: var(--bhx-yellow);
-      letter-spacing: 0.01em;
     }
 
     .bhx-logo-main {
       display: block;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 900;
       font-style: italic;
       color: var(--bhx-yellow);
       letter-spacing: 0.03em;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
     }
 
     .creator-line {
       display: block;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: #ecfccb;
-      margin-bottom: 8px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.22);
+      margin-bottom: 4px;
     }
 
     .hero h1 {
       margin: 0;
-      font-size: 24px;
+      font-size: 19px;
       font-weight: 900;
       letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
     .hero p {
-      margin: 6px auto 0;
+      margin: 3px auto 0;
       max-width: 520px;
-      font-size: 13px;
-      line-height: 1.45;
+      font-size: 11.5px;
+      line-height: 1.3;
       color: rgba(255, 255, 255, 0.92);
     }
 
@@ -202,8 +202,8 @@
       border: 1px solid var(--glass-border);
       box-shadow: var(--shadow-glass), var(--glass-shine);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      margin-bottom: 13px;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -212,8 +212,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 13px;
-      border-radius: 18px;
+      padding: 10px 12px;
+      border-radius: 17px;
       background: rgba(255, 255, 255, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.68);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
@@ -256,7 +256,7 @@
       border: 1px solid rgba(255, 255, 255, 0.8);
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(212, 248, 226, 0.68));
       color: var(--bhx-dark);
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 13px;
       font-size: 12.5px;
       font-weight: 800;
@@ -274,7 +274,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -299,7 +299,7 @@
       backdrop-filter: blur(12px);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
       border-radius: 18px;
-      padding: 13px 8px;
+      padding: 12px 8px;
       cursor: pointer;
       text-align: center;
       transition: all 0.22s ease;
@@ -339,7 +339,7 @@
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 12px;
-      padding-bottom: 11px;
+      padding-bottom: 10px;
       border-bottom: 1px dashed rgba(6, 56, 34, 0.18);
     }
 
@@ -349,7 +349,7 @@
       border: 1px solid rgba(255, 255, 255, 0.55);
       background: linear-gradient(135deg, var(--bhx-green), var(--bhx-green-2));
       color: #fff;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 14px;
       font-size: 13.5px;
       font-weight: 800;
@@ -438,7 +438,7 @@
 
     .empty {
       text-align: center;
-      padding: 22px 14px;
+      padding: 20px 14px;
       border-radius: 18px;
       border: 1.5px dashed rgba(0, 136, 72, 0.32);
       color: var(--muted);
@@ -467,7 +467,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       line-height: 1.55;
-      max-height: 200px;
+      max-height: 180px;
       overflow-y: auto;
       padding: 12px;
       border-radius: 16px;
@@ -570,16 +570,23 @@
     <div class="hero">
       <div class="bhx-logo-wrap" aria-label="Logo Bách Hóa Xanh">
         <span class="bhx-logo-badge">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="13.5" cy="4.2" r="2.1" fill="#0f172a" />
-            <rect x="11.5" y="7.2" width="3.2" height="3.2" fill="#0f172a" />
-            <rect x="15.4" y="5.8" width="3.2" height="3.2" fill="#0f172a" />
-            <rect x="7.8" y="8.8" width="3.2" height="3.2" fill="#0f172a" />
-            <rect x="11.5" y="11" width="3.2" height="3.2" fill="#0f172a" />
-            <rect x="8.2" y="14.6" width="3.2" height="3.2" fill="#0f172a" />
-            <rect x="14.6" y="14.2" width="3.2" height="3.2" fill="#0f172a" />
-            <rect x="5.4" y="17.8" width="3.2" height="3.2" fill="#0f172a" />
-            <rect x="16.8" y="17.6" width="3.2" height="3.2" fill="#0f172a" />
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="13.5" cy="4.2" r="2.2" fill="#0f172a" />
+            <!-- Tay trái giơ lên cân đối -->
+            <rect x="8.2" y="7.6" width="2.8" height="2.8" fill="#0f172a" />
+            <rect x="5.6" y="10.2" width="2.8" height="2.8" fill="#0f172a" />
+            <!-- Thân giữa -->
+            <rect x="11.4" y="7.4" width="2.8" height="2.8" fill="#0f172a" />
+            <rect x="11.4" y="10.6" width="2.8" height="2.8" fill="#0f172a" />
+            <!-- Tay phải vươn cao cân đối -->
+            <rect x="14.6" y="6.8" width="2.8" height="2.8" fill="#0f172a" />
+            <rect x="17.2" y="4.2" width="2.8" height="2.8" fill="#0f172a" />
+            <!-- Chân trái -->
+            <rect x="9.0" y="14.0" width="2.8" height="2.8" fill="#0f172a" />
+            <rect x="6.4" y="16.8" width="2.8" height="2.8" fill="#0f172a" />
+            <!-- Chân phải -->
+            <rect x="13.8" y="14.0" width="2.8" height="2.8" fill="#0f172a" />
+            <rect x="16.4" y="16.8" width="2.8" height="2.8" fill="#0f172a" />
           </svg>
         </span>
         <span class="bhx-logo-text">
@@ -651,13 +658,13 @@
 
     <div class="glass-card">
       <div class="label-row">
-        <span class="sec-title">3. Tiến trình &amp; kết quả</span>
+        <span class="sec-title">3. Tiến trình đẩy file</span>
         <span id="progressText" style="font-size:12px;font-weight:900;color:var(--bhx-green);">0%</span>
       </div>
       <div class="progress-wrap">
         <div id="progressBar" class="progress-bar"></div>
       </div>
-      <div id="logBox" class="log">Hệ thống sẵn sàng.</div>
+      <div id="logBox" class="log">Chưa có tiến trình đẩy file.</div>
     </div>
 
     <div id="configPanel" class="glass-card">
@@ -681,8 +688,8 @@
 
   <script>
     const MAX_RECENT_FILES = 5;
-    const STORAGE_KEY = "bhx_iphone_uploader_cfg_v5";
-    const TOKEN_KEY = "bhx_iphone_uploader_token_v5";
+    const STORAGE_KEY = "bhx_iphone_uploader_cfg_v6";
+    const TOKEN_KEY = "bhx_iphone_uploader_token_v6";
 
     const DEFAULT_CFG = {
       clientId: "185724667304-bqfbonntjr4htd7mnuhbvsc0607dveql.apps.googleusercontent.com",
@@ -696,6 +703,12 @@
     let currentType = "NGAY";
     let items = [];
     let tokenClient = null;
+
+    function getVietnameseTypeLabel(type) {
+      if (type === "NGAY") return "NGÀY";
+      if (type === "THANG") return "THÁNG";
+      return "FRESH";
+    }
 
     function saveCfg() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
@@ -719,13 +732,20 @@
       return "";
     }
 
-    function logMsg(msg, cls = "") {
+    function logUploadProgress(msg, cls = "") {
       const box = document.getElementById("logBox");
+      if (box.textContent === "Chưa có tiến trình đẩy file.") {
+        box.textContent = "";
+      }
       const div = document.createElement("div");
       if (cls) div.className = cls;
       div.textContent = `[${new Date().toLocaleTimeString("vi-VN")}] ${msg}`;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
+    }
+
+    function resetUploadLog() {
+      document.getElementById("logBox").innerHTML = "";
     }
 
     function setProgress(pct) {
@@ -848,10 +868,11 @@
     }
 
     function updateSelectionUI() {
+      const label = getVietnameseTypeLabel(currentType);
       const cnt = items.filter((x) => x.selected).length;
       document.getElementById("selectedCount").textContent = `Đã chọn ${cnt} file`;
-      document.getElementById("dockTarget").textContent = `Đích: Báo cáo ${currentType}`;
-      document.getElementById("folderHint").textContent = `Thư mục: ${currentType}`;
+      document.getElementById("dockTarget").textContent = `Đích: Báo cáo ${label}`;
+      document.getElementById("folderHint").textContent = `Thư mục: ${label}`;
       document.getElementById("btnUpload").disabled = cnt === 0;
     }
 
@@ -896,7 +917,6 @@
         btn.classList.add("active");
         currentType = btn.dataset.type;
         updateSelectionUI();
-        logMsg(`Đã chuyển sang loại báo cáo ${currentType}.`);
       });
     });
 
@@ -916,7 +936,6 @@
       normalizeFiveNewest();
       items.forEach((it) => { it.selected = true; });
       renderFiles();
-      logMsg(`Đang hiển thị ${items.length} file mới nhất (tối đa ${MAX_RECENT_FILES} file).`);
     });
 
     document.getElementById("btnSelectAll").addEventListener("click", () => {
@@ -940,9 +959,9 @@
     document.getElementById("btnConnect").addEventListener("click", async () => {
       try {
         await ensureToken(true);
-        logMsg("Kết nối Google Drive thành công.", "ok");
       } catch (err) {
-        logMsg(err.message, "err");
+        resetUploadLog();
+        logUploadProgress(`[ERR] ${err.message}`, "err");
       }
     });
 
@@ -950,28 +969,33 @@
       const chosen = items.filter((x) => x.selected);
       if (!chosen.length) return;
       const folderId = getTargetFolderId();
+      const label = getVietnameseTypeLabel(currentType);
       const btn = document.getElementById("btnUpload");
       btn.disabled = true;
+      resetUploadLog();
       setProgress(5);
       try {
         const token = await ensureToken(true);
-        logMsg(`Đang đẩy ${chosen.length} file vào mục ${currentType}...`);
+        logUploadProgress(`Đang đẩy ${chosen.length} file (${label})...`);
         let done = 0;
+        let okCount = 0;
         for (const it of chosen) {
           try {
             const out = await uploadOneFile(token, it.file, folderId);
             done += 1;
+            okCount += 1;
             setProgress((done / chosen.length) * 100);
-            logMsg(`[OK] ${out.name}`, "ok");
+            logUploadProgress(`[OK] ${out.name}`, "ok");
           } catch (err) {
             done += 1;
             setProgress((done / chosen.length) * 100);
-            logMsg(`[ERR] ${it.file.name}: ${err.message}`, "err");
+            logUploadProgress(`[ERR] ${it.file.name}: ${err.message}`, "err");
           }
         }
+        logUploadProgress(`Hoàn tất đẩy ${okCount}/${chosen.length} file.`, okCount === chosen.length ? "ok" : "");
       } catch (err) {
         setProgress(0);
-        logMsg(err.message, "err");
+        logUploadProgress(`[ERR] ${err.message}`, "err");
       } finally {
         updateSelectionUI();
       }
