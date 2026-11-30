@@ -4,289 +4,558 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BHX Uploader" />
   <title>BHX Drive Uploader</title>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
-      --bg: #f3f5f4;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --green: #0f766e;
-      --green-soft: #ecfdf5;
-      --green-btn: #059669;
-      --green-btn-hover: #047857;
-      --danger: #b91c1c;
+      --bg-1: #091715;
+      --bg-2: #0f2925;
+      --surface: rgba(255, 255, 255, 0.95);
+      --surface-soft: #f3f8f6;
+      --ink: #0f172a;
+      --muted: #5a6b73;
+      --line: rgba(15, 23, 42, 0.08);
+      --brand: #059669;
+      --brand-2: #0d9488;
+      --brand-glow: rgba(5, 150, 105, 0.25);
+      --accent-soft: #e6f7f1;
+      --ok: #047857;
+      --err: #dc2626;
+      --radius: 20px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       margin: 0;
-      padding: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 108px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 4%, rgba(20, 184, 166, 0.22), transparent 38%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 34%, #edf5f2 34.2%, #f5f9f8 100%);
     }
-    .wrap { max-width: 680px; margin: 0 auto 84px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+
+    .app {
+      max-width: 660px;
+      margin: 0 auto;
     }
-    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    h1 { margin: 0; font-size: 20px; font-weight: 700; }
-    .sub { margin-top: 4px; font-size: 13px; color: var(--muted); }
-    .btn-ghost {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .auth-row {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
+
+    .hero {
+      color: #ffffff;
+      padding: 8px 4px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 13px;
+      gap: 12px;
     }
-    .auth-status { color: var(--muted); }
-    .auth-status.ok { color: var(--green); font-weight: 600; }
-    .section-title {
-      font-size: 12px;
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--muted);
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(167, 243, 208, 0.24);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
-    .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .type-btn {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      border-radius: 12px;
-      padding: 12px 8px;
+
+    .hero h1 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .pick-btn {
+      border: none;
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
       font-size: 14px;
       font-weight: 700;
-      color: var(--text);
       cursor: pointer;
-      text-align: center;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
     }
-    .type-btn.active { border-color: var(--green); background: var(--green-soft); color: var(--green); }
-    .files-head {
+
+    .pick-btn:active {
+      transform: scale(0.97);
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    .conn-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .conn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #94a3b8;
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.18);
+      transition: all 0.25s ease;
+    }
+
+    .dot.online {
+      background: #10b981;
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.22);
+    }
+
+    .conn-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .conn-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .btn-soft {
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      background: var(--accent-soft);
+      color: var(--ok);
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .btn-soft:active {
+      transform: scale(0.97);
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
     }
-    .action-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill-btn {
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      color: var(--text);
+
+    .sec-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .type-btn {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 15px;
+      padding: 13px 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .type-btn .t-main {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .type-btn .t-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .type-btn.active {
+      border-color: var(--brand);
+      background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+      box-shadow: 0 8px 18px var(--brand-glow);
+      transform: translateY(-1px);
+    }
+
+    .type-btn.active .t-main {
+      color: var(--ok);
+    }
+
+    .pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
       padding: 6px 10px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.16s ease;
     }
-    .pill-btn.primary { background: var(--green-soft); border-color: #99f6e4; color: var(--green); }
-    .file-list { display: flex; flex-direction: column; gap: 8px; }
-    .file-item {
+
+    .pill:active {
+      transform: scale(0.96);
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .file-card {
       display: flex;
       align-items: center;
       gap: 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      cursor: pointer;
+      padding: 12px 14px;
+      border-radius: 15px;
+      border: 1.5px solid var(--line);
       background: #fff;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
-    .file-item.selected { border-color: #99f6e4; background: #fafffd; }
-    .file-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green-btn); flex: 0 0 auto; }
-    .file-meta { min-width: 0; flex: 1; }
-    .file-name { font-size: 14px; font-weight: 600; word-break: break-word; }
-    .file-sub { margin-top: 3px; font-size: 12px; color: var(--muted); }
+
+    .file-card.selected {
+      border-color: rgba(5, 150, 105, 0.45);
+      background: #f3fcf8;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.08);
+    }
+
+    .file-card input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--brand);
+      flex: 0 0 auto;
+    }
+
+    .file-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .file-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .file-meta {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     .empty {
       text-align: center;
+      padding: 24px 14px;
+      border-radius: 15px;
+      border: 1.5px dashed rgba(15, 23, 42, 0.14);
       color: var(--muted);
       font-size: 13px;
-      padding: 20px 10px;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
+      background: rgba(244, 248, 247, 0.65);
     }
-    .footer-bar {
+
+    .progress-wrap {
+      height: 7px;
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #0d9488);
+      transition: width 0.25s ease;
+    }
+
+    .log {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      max-height: 210px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    .log .ok { color: #6ee7b7; }
+    .log .err { color: #fca5a5; }
+
+    /* Ẩn nút Đăng xuất và khối Cấu hình */
+    #btnLogout,
+    #configPanel {
+      display: none !important;
+    }
+
+    .dock {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.08);
     }
-    .footer-inner {
-      max-width: 680px;
+
+    .dock-inner {
+      max-width: 660px;
       margin: 0 auto;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
-    .count-text { font-size: 14px; font-weight: 600; color: var(--text); }
-    .upload-btn {
-      background: var(--green-btn);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 20px;
+
+    .dock-count {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .dock-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .go-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 10px 22px var(--brand-glow);
+      transition: transform 0.16s ease, opacity 0.2s ease;
     }
-    .upload-btn:hover { background: var(--green-btn-hover); }
-    .upload-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .log-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      white-space: pre-wrap;
-      line-height: 1.5;
-      max-height: 220px;
-      overflow-y: auto;
-      background: #f9fafb;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+
+    .go-btn:active {
+      transform: scale(0.97);
     }
-    .err { color: var(--danger); }
-    details summary { font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
-    .cfg-grid { margin-top: 10px; display: grid; gap: 8px; }
-    .cfg-grid input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+
+    .go-btn:disabled {
+      opacity: 0.45;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <div class="header-top">
-        <div>
-          <h1>BHX Drive Uploader</h1>
-          <div class="sub">Chọn file từ Tệp / Downloads trên iPhone • Đẩy trực tiếp lên Google Drive</div>
-        </div>
-        <button class="btn-ghost" id="btnPickFiles" type="button">+ Chọn file</button>
-        <input id="fileInput" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.png,.jpg,.jpeg" style="display:none" />
+  <div class="app">
+    <div class="hero">
+      <div>
+        <div class="hero-badge">BHX NINH HIỆP • DRIVE SYNC</div>
+        <h1>BHX Drive Uploader</h1>
+        <p>Chọn nhanh từ Tệp iPhone và đẩy thẳng lên Google Drive</p>
       </div>
-      <div class="auth-row">
-        <div id="authStatus" class="auth-status">Chưa kết nối Google Drive</div>
+      <button id="btnPickFiles" class="pick-btn" type="button">+ Chọn file</button>
+      <input id="fileInput" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.png,.jpg,.jpeg" style="display:none" />
+    </div>
+
+    <div class="card">
+      <div class="conn-bar">
+        <div class="conn-left">
+          <span id="connDot" class="dot"></span>
+          <div>
+            <div id="authStatus" class="conn-title">Google Drive: Sẵn sàng kết nối</div>
+            <div class="conn-sub">Tự động gọi đăng nhập khi đẩy nếu phiên hết hạn</div>
+          </div>
+        </div>
         <div style="display:flex;gap:8px;">
-          <button class="pill-btn primary" id="btnConnect" type="button">Kết nối Google</button>
-          <button class="pill-btn" id="btnLogout" type="button">Đăng xuất</button>
+          <button id="btnConnect" class="btn-soft" type="button">Kết nối</button>
+          <button id="btnLogout" class="btn-soft" type="button">Đăng xuất</button>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-title">1. Chọn loại báo cáo</div>
+      <div class="label-row">
+        <span class="sec-title">1. Loại báo cáo</span>
+        <span id="folderHint" style="font-size:11.5px;color:var(--muted);">Thư mục: FRESH</span>
+      </div>
       <div class="type-grid">
-        <button class="type-btn active" data-type="NGAY" type="button">Báo cáo NGÀY</button>
-        <button class="type-btn" data-type="THANG" type="button">Báo cáo THÁNG</button>
-        <button class="type-btn" data-type="FRESH" type="button">Báo cáo FRESH</button>
+        <button class="type-btn" data-type="NGAY" type="button">
+          <span class="t-main">Báo cáo NGÀY</span>
+          <span class="t-sub">Daily report</span>
+        </button>
+        <button class="type-btn" data-type="THANG" type="button">
+          <span class="t-main">Báo cáo THÁNG</span>
+          <span class="t-sub">Monthly report</span>
+        </button>
+        <button class="type-btn active" data-type="FRESH" type="button">
+          <span class="t-main">Báo cáo FRESH</span>
+          <span class="t-sub">Fresh folder</span>
+        </button>
       </div>
     </div>
 
     <div class="card">
-      <div class="files-head">
-        <div class="section-title" style="margin:0;">2. Chọn file để đẩy lên Drive</div>
-        <div class="action-pills">
-          <button class="pill-btn" id="btnSelect2" type="button">Chọn 2 file mới nhất</button>
-          <button class="pill-btn" id="btnSelectAll" type="button">Chọn tất cả</button>
-          <button class="pill-btn" id="btnClearSel" type="button">Bỏ chọn</button>
-          <button class="pill-btn" id="btnClearList" type="button">Xóa DS</button>
+      <div class="label-row">
+        <span class="sec-title">2. Danh sách file</span>
+        <div class="pills">
+          <button id="btnSelect2" class="pill" type="button">2 file mới</button>
+          <button id="btnSelectAll" class="pill" type="button">Tất cả</button>
+          <button id="btnClearSel" class="pill" type="button">Bỏ chọn</button>
+          <button id="btnClearList" class="pill" type="button">Xóa DS</button>
         </div>
       </div>
       <div id="fileList" class="file-list">
-        <div class="empty">Bấm <strong>+ Chọn file</strong> để chọn báo cáo từ ứng dụng Tệp (Files) trên iPhone.</div>
+        <div class="empty">Chạm <strong>+ Chọn file</strong> để lấy báo cáo từ ứng dụng <strong>Tệp</strong> trên iPhone.</div>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-title">Kết quả đẩy file</div>
-      <div id="logBox" class="log-box">Sẵn sàng.</div>
+      <div class="label-row">
+        <span class="sec-title">3. Tiến trình &amp; kết quả</span>
+        <span id="progressText" style="font-size:12px;font-weight:700;color:var(--ok);">0%</span>
+      </div>
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <div id="logBox" class="log">Hệ thống sẵn sàng.</div>
     </div>
 
-    <div class="card">
-      <details>
-        <summary>Cấu hình Client ID & Folder ID (NGÀY / THÁNG / FRESH)</summary>
-        <div class="cfg-grid">
-          <input id="cfgClientId" placeholder="Google OAuth Web Client ID" />
-          <input id="cfgFolderNgay" placeholder="Folder ID - Báo cáo NGÀY (để trống = thư mục gốc)" />
-          <input id="cfgFolderThang" placeholder="Folder ID - Báo cáo THÁNG (để trống = thư mục gốc)" />
-          <input id="cfgFolderFresh" placeholder="Folder ID - Báo cáo FRESH" />
-          <button class="pill-btn primary" id="btnSaveCfg" type="button">Lưu cấu hình</button>
-        </div>
-      </details>
+    <div id="configPanel" class="card">
+      <input id="cfgClientId" />
+      <input id="cfgFolderNgay" />
+      <input id="cfgFolderThang" />
+      <input id="cfgFolderFresh" />
+      <button id="btnSaveCfg" type="button">Lưu</button>
     </div>
   </div>
 
-  <div class="footer-bar">
-    <div class="footer-inner">
-      <div class="count-text" id="selectedCount">Đã chọn 0 file</div>
-      <button class="upload-btn" id="btnUpload" type="button">Đẩy lên Drive</button>
+  <div class="dock">
+    <div class="dock-inner">
+      <div>
+        <div id="selectedCount" class="dock-count">Đã chọn 0 file</div>
+        <div id="dockTarget" class="dock-sub">Đích: Báo cáo FRESH</div>
+      </div>
+      <button id="btnUpload" class="go-btn" type="button" disabled>Đẩy lên Drive</button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "bhx_iphone_uploader_cfg_v1";
+    const STORAGE_KEY = "bhx_iphone_uploader_cfg_v3";
+    const TOKEN_KEY = "bhx_iphone_uploader_token_v3";
+
     const DEFAULT_CFG = {
-      clientId: "",
-      folderNgay: "",
-      folderThang: "",
+      clientId: "185724667304-bqfbonntjr4htd7mnuhbvsc0607dveql.apps.googleusercontent.com",
+      folderNgay: "1yI_aUp9tLVnzw--2R6EqbYuUeCs5Vg_8",
+      folderThang: "1eoJoz9izQ7EFgwTPVfPtvVfRhhCXh9S6",
       folderFresh: "1h1yeNJ1ut_BzwwfJZ5e7bJdTSC90Plho",
       overwriteExisting: true
     };
 
-    let cfg = loadCfg();
-    let currentType = "NGAY";
+    let cfg = { ...DEFAULT_CFG };
+    let currentType = "FRESH";
     let items = [];
-    let accessToken = "";
-    let tokenExpiresAt = 0;
     let tokenClient = null;
-
-    function loadCfg() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return { ...DEFAULT_CFG, ...(raw ? JSON.parse(raw) : {}) };
-      } catch {
-        return { ...DEFAULT_CFG };
-      }
-    }
 
     function saveCfg() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
     }
 
-    function logMsg(msg, isErr = false) {
+    function saveTokenSession(token, expiresInSec) {
+      const expiresAt = Date.now() + ((Number(expiresInSec) || 3600) - 60) * 1000;
+      localStorage.setItem(TOKEN_KEY, JSON.stringify({ token, expiresAt }));
+      updateAuthUI();
+    }
+
+    function getValidToken() {
+      try {
+        const raw = localStorage.getItem(TOKEN_KEY);
+        if (!raw) return "";
+        const data = JSON.parse(raw);
+        if (data.token && data.expiresAt && Date.now() < data.expiresAt) {
+          return data.token;
+        }
+      } catch {}
+      return "";
+    }
+
+    function logMsg(msg, cls = "") {
       const box = document.getElementById("logBox");
-      const line = `[${new Date().toLocaleTimeString("vi-VN")}] ${msg}`;
-      const el = document.createElement("div");
-      if (isErr) el.className = "err";
-      el.textContent = line;
-      box.appendChild(el);
+      const div = document.createElement("div");
+      if (cls) div.className = cls;
+      div.textContent = `[${new Date().toLocaleTimeString("vi-VN")}] ${msg}`;
+      box.appendChild(div);
       box.scrollTop = box.scrollHeight;
+    }
+
+    function setProgress(pct) {
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      document.getElementById("progressBar").style.width = `${clamped}%`;
+      document.getElementById("progressText").textContent = `${clamped}%`;
     }
 
     function fmtSize(bytes) {
@@ -306,48 +575,32 @@
     }
 
     function getTargetFolderId() {
-      if (currentType === "FRESH") return (cfg.folderFresh || "").trim();
+      if (currentType === "NGAY") return (cfg.folderNgay || "").trim();
       if (currentType === "THANG") return (cfg.folderThang || "").trim();
-      return (cfg.folderNgay || "").trim();
-    }
-
-    function initTokenClient() {
-      if (!cfg.clientId || !window.google?.accounts?.oauth2) return;
-      tokenClient = google.accounts.oauth2.initTokenClient({
-        client_id: cfg.clientId.trim(),
-        scope: "https://www.googleapis.com/auth/drive.file",
-        callback: (resp) => {
-          if (resp.error) {
-            logMsg("Lỗi đăng nhập Google: " + resp.error, true);
-            return;
-          }
-          accessToken = resp.access_token;
-          tokenExpiresAt = Date.now() + ((resp.expires_in || 3600) - 60) * 1000;
-          updateAuthUI();
-          logMsg("Đã kết nối Google Drive thành công.");
-        }
-      });
+      return (cfg.folderFresh || "").trim();
     }
 
     function updateAuthUI() {
-      const st = document.getElementById("authStatus");
-      const ok = Boolean(accessToken && Date.now() < tokenExpiresAt);
-      st.textContent = ok ? "Google Drive: Đã kết nối" : "Google Drive: Chưa kết nối";
-      st.className = ok ? "auth-status ok" : "auth-status";
+      const ok = Boolean(getValidToken());
+      const statusEl = document.getElementById("authStatus");
+      const dotEl = document.getElementById("connDot");
+      statusEl.textContent = ok ? "Google Drive: Đã kết nối" : "Google Drive: Sẵn sàng kết nối";
+      dotEl.className = ok ? "dot online" : "dot";
     }
 
-    function ensureToken() {
+    function ensureToken(interactive = true) {
       return new Promise((resolve, reject) => {
-        if (accessToken && Date.now() < tokenExpiresAt) {
-          resolve(accessToken);
+        const cached = getValidToken();
+        if (cached) {
+          resolve(cached);
           return;
         }
         if (!cfg.clientId) {
-          reject(new Error("Chưa nhập Google OAuth Client ID trong phần Cấu hình."));
+          reject(new Error("Thiếu Web Client ID."));
           return;
         }
         if (!window.google?.accounts?.oauth2) {
-          reject(new Error("Chưa tải được thư viện Google Sign-In. Kiểm tra kết nối mạng."));
+          reject(new Error("Chưa tải được thư viện Google Sign-In."));
           return;
         }
         tokenClient = google.accounts.oauth2.initTokenClient({
@@ -355,16 +608,14 @@
           scope: "https://www.googleapis.com/auth/drive.file",
           callback: (resp) => {
             if (resp.error || !resp.access_token) {
-              reject(new Error(resp.error || "Không lấy được token Google Drive."));
+              reject(new Error(resp.error || "Không thể kết nối Google Drive."));
               return;
             }
-            accessToken = resp.access_token;
-            tokenExpiresAt = Date.now() + ((resp.expires_in || 3600) - 60) * 1000;
-            updateAuthUI();
-            resolve(accessToken);
+            saveTokenSession(resp.access_token, resp.expires_in);
+            resolve(resp.access_token);
           }
         });
-        tokenClient.requestAccessToken({ prompt: "" });
+        tokenClient.requestAccessToken({ prompt: interactive ? "" : "none" });
       });
     }
 
@@ -390,51 +641,59 @@
           };
 
       const boundary = "bhx_boundary_" + Math.random().toString(16).slice(2);
-      const bodyPart1 =
+      const part1 =
         `--${boundary}\r\n` +
         `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
         `${JSON.stringify(metadata)}\r\n` +
         `--${boundary}\r\n` +
         `Content-Type: ${file.type || "application/octet-stream"}\r\n\r\n`;
-      const bodyPart2 = `\r\n--${boundary}--\r\n`;
+      const part2 = `\r\n--${boundary}--\r\n`;
+      const body = new Blob([part1, file, part2], { type: `multipart/related; boundary=${boundary}` });
 
-      const payload = new Blob([bodyPart1, file, bodyPart2], { type: `multipart/related; boundary=${boundary}` });
-      const endpoint = existingId
+      const url = existingId
         ? `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=multipart&fields=id,name&supportsAllDrives=true`
         : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name&supportsAllDrives=true`;
       const method = existingId ? "PATCH" : "POST";
 
-      const res = await fetch(endpoint, {
+      const res = await fetch(url, {
         method,
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": `multipart/related; boundary=${boundary}`
         },
-        body: payload
+        body
       });
 
       if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`HTTP ${res.status}: ${errText}`);
+        const txt = await res.text();
+        throw new Error(`HTTP ${res.status}: ${txt}`);
       }
       return await res.json();
     }
 
+    function updateSelectionUI() {
+      const cnt = items.filter((x) => x.selected).length;
+      document.getElementById("selectedCount").textContent = `Đã chọn ${cnt} file`;
+      document.getElementById("dockTarget").textContent = `Đích: Báo cáo ${currentType}`;
+      document.getElementById("folderHint").textContent = `Thư mục: ${currentType}`;
+      document.getElementById("btnUpload").disabled = cnt === 0;
+    }
+
     function renderFiles() {
       items.sort((a, b) => (b.file.lastModified || 0) - (a.file.lastModified || 0));
-      const container = document.getElementById("fileList");
+      const list = document.getElementById("fileList");
       if (!items.length) {
-        container.innerHTML = `<div class="empty">Bấm <strong>+ Chọn file</strong> để chọn báo cáo từ ứng dụng Tệp (Files) trên iPhone.</div>`;
+        list.innerHTML = `<div class="empty">Chạm <strong>+ Chọn file</strong> để lấy báo cáo từ ứng dụng <strong>Tệp</strong> trên iPhone.</div>`;
       } else {
-        container.innerHTML = "";
+        list.innerHTML = "";
         items.forEach((it, idx) => {
           const row = document.createElement("div");
-          row.className = "file-item" + (it.selected ? " selected" : "");
+          row.className = "file-card" + (it.selected ? " selected" : "");
           row.innerHTML = `
             <input type="checkbox" ${it.selected ? "checked" : ""} />
-            <div class="file-meta">
+            <div class="file-info">
               <div class="file-name">${idx + 1}. ${it.file.name}</div>
-              <div class="file-sub">Cập nhật: ${fmtDate(it.file.lastModified)} • Dung lượng: ${fmtSize(it.file.size)}</div>
+              <div class="file-meta">${fmtDate(it.file.lastModified)} • ${fmtSize(it.file.size)}</div>
             </div>
           `;
           const cb = row.querySelector("input");
@@ -442,18 +701,12 @@
             if (e.target !== cb) cb.checked = !cb.checked;
             it.selected = cb.checked;
             row.classList.toggle("selected", it.selected);
-            updateSelectedCount();
+            updateSelectionUI();
           });
-          container.appendChild(row);
+          list.appendChild(row);
         });
       }
-      updateSelectedCount();
-    }
-
-    function updateSelectedCount() {
-      const cnt = items.filter((x) => x.selected).length;
-      document.getElementById("selectedCount").textContent = `Đã chọn ${cnt} file`;
-      document.getElementById("btnUpload").disabled = cnt === 0;
+      updateSelectionUI();
     }
 
     document.querySelectorAll(".type-btn").forEach((btn) => {
@@ -461,7 +714,8 @@
         document.querySelectorAll(".type-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         currentType = btn.dataset.type;
-        logMsg(`Đang chọn loại báo cáo: ${currentType} (Folder: ${getTargetFolderId() || "Thư mục gốc"})`);
+        updateSelectionUI();
+        logMsg(`Đã chuyển sang loại báo cáo ${currentType}.`);
       });
     });
 
@@ -472,8 +726,8 @@
     document.getElementById("fileInput").addEventListener("change", (e) => {
       const picked = Array.from(e.target.files || []);
       for (const f of picked) {
-        const exists = items.some((x) => x.file.name === f.name && x.file.size === f.size && x.file.lastModified === f.lastModified);
-        if (!exists) {
+        const dup = items.some((x) => x.file.name === f.name && x.file.size === f.size && x.file.lastModified === f.lastModified);
+        if (!dup) {
           items.push({ id: `${f.name}_${f.lastModified}_${Math.random()}`, file: f, selected: true });
         }
       }
@@ -495,18 +749,17 @@
     });
     document.getElementById("btnClearList").addEventListener("click", () => {
       items = [];
+      setProgress(0);
       renderFiles();
     });
 
     document.getElementById("btnConnect").addEventListener("click", async () => {
-      try { await ensureToken(); } catch (err) { logMsg(err.message, true); }
-    });
-
-    document.getElementById("btnLogout").addEventListener("click", () => {
-      accessToken = "";
-      tokenExpiresAt = 0;
-      updateAuthUI();
-      logMsg("Đã đăng xuất khỏi phiên hiện tại.");
+      try {
+        await ensureToken(true);
+        logMsg("Kết nối Google Drive thành công.", "ok");
+      } catch (err) {
+        logMsg(err.message, "err");
+      }
     });
 
     document.getElementById("btnUpload").addEventListener("click", async () => {
@@ -515,42 +768,34 @@
       const folderId = getTargetFolderId();
       const btn = document.getElementById("btnUpload");
       btn.disabled = true;
+      setProgress(5);
       try {
-        const token = await ensureToken();
-        logMsg(`Bắt đầu đẩy ${chosen.length} file (${currentType}) lên Drive...`);
+        const token = await ensureToken(true);
+        logMsg(`Đang đẩy ${chosen.length} file vào mục ${currentType}...`);
+        let done = 0;
         for (const it of chosen) {
           try {
             const out = await uploadOneFile(token, it.file, folderId);
-            logMsg(`[OK] ${out.name} (ID: ${out.id})`);
+            done += 1;
+            setProgress((done / chosen.length) * 100);
+            logMsg(`[OK] ${out.name}`, "ok");
           } catch (err) {
-            logMsg(`[ERR] ${it.file.name}: ${err.message}`, true);
+            done += 1;
+            setProgress((done / chosen.length) * 100);
+            logMsg(`[ERR] ${it.file.name}: ${err.message}`, "err");
           }
         }
       } catch (err) {
-        logMsg(err.message, true);
+        setProgress(0);
+        logMsg(err.message, "err");
       } finally {
-        updateSelectedCount();
+        updateSelectionUI();
       }
     });
 
-    document.getElementById("cfgClientId").value = cfg.clientId;
-    document.getElementById("cfgFolderNgay").value = cfg.folderNgay;
-    document.getElementById("cfgFolderThang").value = cfg.folderThang;
-    document.getElementById("cfgFolderFresh").value = cfg.folderFresh;
-
-    document.getElementById("btnSaveCfg").addEventListener("click", () => {
-      cfg.clientId = document.getElementById("cfgClientId").value.trim();
-      cfg.folderNgay = document.getElementById("cfgFolderNgay").value.trim();
-      cfg.folderThang = document.getElementById("cfgFolderThang").value.trim();
-      cfg.folderFresh = document.getElementById("cfgFolderFresh").value.trim();
-      saveCfg();
-      initTokenClient();
-      logMsg("Đã lưu cấu hình.");
-    });
-
+    saveCfg();
     renderFiles();
     updateAuthUI();
-    window.addEventListener("load", initTokenClient);
   </script>
 </body>
 </html>
